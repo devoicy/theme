@@ -1,0 +1,7 @@
+001- string(11) "Hello World"
+001+ Warning: PHP Startup: Invalid library (maybe not a PHP library) 'theme.so' in Unknown on line 0
+002+ 
+003+ Fatal error: Uncaught Error: Call to undefined function theme_render() in /home/lana/Documents/ext/theme/tests/001.php:2
+004+ Stack trace:
+005+ #0 {main}
+006+   thrown in /home/lana/Documents/ext/theme/tests/001.php on line 2

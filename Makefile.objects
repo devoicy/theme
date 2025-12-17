@@ -1,0 +1,9 @@
+-include theme.dep
+theme.lo: /home/lana/Documents/ext/theme/theme.c
+	$(LIBTOOL) --tag=CC --mode=compile $(CC) -I. -I/home/lana/Documents/ext/theme $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS)   -DZEND_COMPILE_DL_EXT=1 -c /home/lana/Documents/ext/theme/theme.c -o theme.lo  -MMD -MF theme.dep -MT theme.lo
+$(phplibdir)/theme.la: ./theme.la
+	$(LIBTOOL) --tag=CC --mode=install cp ./theme.la $(phplibdir)
+
+./theme.la: $(shared_objects_theme) $(THEME_SHARED_DEPENDENCIES)
+	$(LIBTOOL) --tag=CC --mode=link $(CC) -shared $(COMMON_FLAGS) $(CFLAGS_CLEAN) $(EXTRA_CFLAGS) $(LDFLAGS)  -o $@ -export-dynamic -avoid-version -prefer-pic -module -rpath $(phplibdir) $(EXTRA_LDFLAGS) $(shared_objects_theme) $(THEME_SHARED_LIBADD)
+
